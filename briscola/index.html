@@ -217,8 +217,8 @@ function qrMatrix(text){
  let best=0,bp=1e9;for(let m=0;m<8;m++){flip(m);fmt(m);const s=pen();if(s<bp){bp=s;best=m}flip(m)}flip(best);fmt(best);return M}
 function qrSVG(t){const m=qrMatrix(t),n=m.length+8;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="Codice QR di invito"><rect width="${n}" height="${n}" fill="#fff"/><path fill="#000" d="${m.map((r,y)=>r.map((b,x)=>b?`M${x+4} ${y+4}h1v1h-1z`:'').join('')).join('')}"/></svg>`}
 
-/* --- collegamento: messaggi cifrati attraverso tre smistatori MQTT pubblici insieme; ne basta uno --- */
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+/* --- collegamento: messaggi cifrati attraverso quattro smistatori MQTT pubblici insieme; ne basta uno --- */
+const BROKERS=['wss://mqtt.eclipseprojects.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const rnd=n=>b64(crypto.getRandomValues(new Uint8Array(n)));
